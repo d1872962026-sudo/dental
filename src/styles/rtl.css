@@ -1,0 +1,312 @@
+/* ============================================================
+   ARABIC / RTL SUPPORT — src/styles/rtl.css
+   يُضاف بعد global.css — يعكس كل العناصر للعربية
+   ============================================================ */
+
+/* ── تحميل خط عربي احترافي ─────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
+/* ── تطبيق الخط العربي عند RTL ──────────────────────────────── */
+body.rtl {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+body.rtl .font-display,
+body.rtl .page-title,
+body.rtl .card-title,
+body.rtl .modal-title,
+body.rtl .auth-headline,
+body.rtl .auth-brand-name,
+body.rtl .sidebar-brand-name,
+body.rtl h1, body.rtl h2, body.rtl h3 {
+  font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ── Sidebar RTL ─────────────────────────────────────────────── */
+body.rtl .sidebar {
+  left:  auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--sidebar-border);
+}
+
+body.rtl .nav-item {
+  border-left:  none;
+  border-right: 3px solid transparent;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+body.rtl .nav-item.active {
+  border-right-color: var(--gold-400);
+  border-left-color:  transparent;
+}
+
+body.rtl .sidebar-brand {
+  flex-direction: row-reverse;
+}
+
+body.rtl .sidebar-footer {
+  flex-direction: row-reverse;
+}
+
+body.rtl .user-info {
+  text-align: right;
+}
+
+/* ── Main Wrapper RTL ────────────────────────────────────────── */
+body.rtl .main-wrapper {
+  margin-left:  0;
+  margin-right: var(--sidebar-w);
+}
+
+body.rtl .main-wrapper.expanded {
+  margin-right: var(--sidebar-w-min);
+  margin-left:  0;
+}
+
+/* ── Topbar RTL ──────────────────────────────────────────────── */
+body.rtl .topbar {
+  flex-direction: row-reverse;
+}
+
+body.rtl .topbar-actions {
+  flex-direction: row-reverse;
+}
+
+/* ── Cards & Tables RTL ──────────────────────────────────────── */
+body.rtl .card-header {
+  flex-direction: row-reverse;
+}
+
+body.rtl th,
+body.rtl td {
+  text-align: right;
+}
+
+/* ── Forms RTL ───────────────────────────────────────────────── */
+body.rtl .form-group {
+  text-align: right;
+}
+
+body.rtl .form-control {
+  direction: rtl;
+  text-align: right;
+}
+
+body.rtl select.form-control {
+  background-position: left 14px center;
+  padding-right: var(--sp-4);
+  padding-left:  36px;
+}
+
+/* ── Buttons RTL ─────────────────────────────────────────────── */
+body.rtl .btn {
+  flex-direction: row-reverse;
+}
+
+/* ── Page Header RTL ─────────────────────────────────────────── */
+body.rtl .page-header {
+  flex-direction: row-reverse;
+}
+
+body.rtl .filter-bar {
+  flex-direction: row-reverse;
+}
+
+/* ── Search Bar RTL ──────────────────────────────────────────── */
+body.rtl .search-bar input {
+  padding-left:  var(--sp-4);
+  padding-right: var(--sp-10);
+  text-align:    right;
+}
+
+body.rtl .search-bar-icon {
+  left:  auto;
+  right: var(--sp-3);
+}
+
+/* ── Stats Grid RTL ──────────────────────────────────────────── */
+body.rtl .stat-card {
+  flex-direction: row-reverse;
+}
+
+body.rtl .stat-info {
+  text-align: right;
+}
+
+/* ── Modal RTL ───────────────────────────────────────────────── */
+body.rtl .modal-header {
+  flex-direction: row-reverse;
+}
+
+body.rtl .modal-footer {
+  flex-direction: row-reverse;
+}
+
+/* ── Timeline RTL ────────────────────────────────────────────── */
+body.rtl .timeline {
+  padding-left:  0;
+  padding-right: var(--sp-8);
+}
+
+body.rtl .timeline::before {
+  left:  auto;
+  right: 16px;
+}
+
+body.rtl .timeline-dot {
+  left:  auto;
+  right: -24px;
+}
+
+/* ── Tabs RTL ────────────────────────────────────────────────── */
+body.rtl .tabs {
+  flex-direction: row-reverse;
+}
+
+body.rtl .tab-btn {
+  border-bottom: 2px solid transparent;
+}
+
+/* ── Toast RTL ───────────────────────────────────────────────── */
+body.rtl #toast-container {
+  right: auto;
+  left:  var(--sp-6);
+}
+
+body.rtl .toast {
+  flex-direction: row-reverse;
+  border-left:    1px solid var(--border);
+  border-right:   4px solid transparent;
+  text-align:     right;
+}
+
+body.rtl .toast.success { border-right-color: var(--teal-500); }
+body.rtl .toast.error   { border-right-color: var(--rose-500); }
+body.rtl .toast.warning { border-right-color: var(--amber-500); }
+body.rtl .toast.info    { border-right-color: var(--navy-400); }
+
+/* ── Dental Chart RTL ────────────────────────────────────────── */
+body.rtl .tooth-row {
+  flex-direction: row-reverse;
+}
+
+body.rtl .jaw-divider {
+  flex-direction: row-reverse;
+}
+
+/* ── Auth Page RTL ───────────────────────────────────────────── */
+body.rtl .auth-shell {
+  direction: rtl;
+}
+
+body.rtl .auth-right {
+  border-left:  none;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+body.rtl .auth-form-header {
+  text-align: right;
+}
+
+body.rtl .auth-features {
+  text-align: right;
+}
+
+body.rtl .auth-feature {
+  flex-direction: row-reverse;
+}
+
+body.rtl .auth-logo-wrap {
+  flex-direction: row-reverse;
+}
+
+body.rtl .demo-account-btn {
+  flex-direction: row-reverse;
+  text-align:     right;
+}
+
+/* ── Language Toggle Button ──────────────────────────────────── */
+.lang-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-full);
+  color: var(--navy-200);
+  cursor: pointer;
+  font-size: var(--size-sm);
+  font-weight: 600;
+  transition: all var(--dur-fast);
+  white-space: nowrap;
+}
+
+.lang-toggle-btn:hover {
+  background: rgba(255,255,255,0.14);
+  color: var(--white);
+}
+
+/* In topbar (light background) */
+.topbar .lang-toggle-btn {
+  background: var(--slate-100);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.topbar .lang-toggle-btn:hover {
+  background: var(--slate-200);
+  color: var(--text-primary);
+}
+
+/* ── Invoice RTL ─────────────────────────────────────────────── */
+body.rtl .invoice-header {
+  direction: rtl;
+  text-align: right;
+}
+
+/* ── Notification items RTL ──────────────────────────────────── */
+body.rtl .notif-item {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+/* ── Progress bar direction ──────────────────────────────────── */
+body.rtl .progress-fill {
+  margin-left:  auto;
+  margin-right: 0;
+}
+
+/* ── Empty state ─────────────────────────────────────────────── */
+body.rtl .empty-state {
+  direction: rtl;
+}
+
+/* ── Input number align ──────────────────────────────────────── */
+body.rtl input[type="number"],
+body.rtl input[type="tel"],
+body.rtl input[type="date"] {
+  direction: ltr;
+  text-align: right;
+}
+
+/* ── Responsive RTL ──────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  body.rtl .main-wrapper {
+    margin-right: var(--sidebar-w-min);
+    margin-left:  0;
+  }
+}
+
+@media (max-width: 600px) {
+  body.rtl #toast-container {
+    left:  var(--sp-4);
+    right: var(--sp-4);
+  }
+}
